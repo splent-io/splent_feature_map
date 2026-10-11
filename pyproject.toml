@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_map"
-version = "0.2.0"
+version = "0.2.1"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -37,7 +37,7 @@ archetype = "config"
 
 [tool.splent.contract.provides]
 routes     = []
-blueprints = []
+blueprints = ["map_bp"]
 models     = []
 commands   = []
 hooks      = ["contact.map"]
@@ -56,7 +56,7 @@ services  = []
 templates = ["map/embed.html"]
 models    = []
 hooks     = ["contact.map"]
-routes    = false
+routes    = true
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 # What this feature reads from the environment, and what it falls back to.
