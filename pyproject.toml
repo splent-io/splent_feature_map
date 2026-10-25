@@ -11,7 +11,6 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
-
 ]
 
 [tool.setuptools]
@@ -25,12 +24,6 @@ exclude = ["*.tests", "*.tests.*"]
 [tool.splent]
 cli_version = "1.21.0"
 
-# ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis)
-# and provides.routes_manual (routes built from configuration at
-# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "map feature"
 archetype = "config"
@@ -58,20 +51,6 @@ models    = []
 hooks     = ["contact.map"]
 routes    = true
 
-# ── Configuration ─────────────────────────────────────────────────────────────
-# What this feature reads from the environment, and what it falls back to.
-# One line per variable, the value being the default.
-#
-# This is where a default belongs, whether or not the feature ships a
-# container: docker/.env.example only exists for features that bring a
-# service, and a setting is not infrastructure. A product overrides any of
-# these in its own [tool.splent.config]; it never copies the ones it agrees
-# with. `splent product:env --merge` and `splent product:build` both read
-# this, so dev and deploy see the same values.
-#
-# Types map to what an env file can hold: true becomes "true", a list
-# becomes a comma separated string. Keys ending in _HOST_PORT get the
-# product's port offset, so two products can run at once.
 [tool.splent.config]
 # Which embed the map renders: "google" (keyless place search, needs
 # MAP_QUERY) or "openstreetmap" (needs MAP_LAT and MAP_LNG).
