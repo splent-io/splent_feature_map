@@ -22,7 +22,7 @@
     {% endif %}
 </section>
 
-<style>
+<style nonce="{{ csp_nonce() }}">
     /* Breathing room only when something sits above it; flush at the top
        of a side column. */
     .map-embed:not(:first-child) {
