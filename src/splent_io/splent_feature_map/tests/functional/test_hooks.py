@@ -28,3 +28,17 @@ def test_nothing_renders_without_a_place(test_client):
     response = test_client.get("/contact")
     assert response.status_code == 200
     assert "map-embed" not in response.data.decode()
+
+
+def test_the_page_policy_is_asked_for_the_providers_frame(test_client):
+    """An enforced Content-Security-Policy opens only the frames it names."""
+    from splent_framework.managers import csp
+
+    app = test_client.application
+    with app.test_request_context():
+        app.config["MAP_PROVIDER"] = "openstreetmap"
+        assert csp.asked_by("map", app)["frame-src"] == [
+            "https://www.openstreetmap.org"
+        ]
+        app.config["MAP_PROVIDER"] = "google"
+        assert "https://maps.google.com" in csp.asked_by("map", app)["frame-src"]

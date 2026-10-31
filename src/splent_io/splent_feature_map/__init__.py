@@ -1,6 +1,23 @@
 from splent_framework.blueprints.base_blueprint import create_blueprint
+from splent_framework.managers import csp
 
 map_bp = create_blueprint(__name__)
+
+#: The frame each provider's embed opens, for the page's
+#: Content-Security-Policy. The product approves the one it uses in
+#: [tool.splent.csp]: map = ["frame-src https://www.google.com ..."].
+FRAME_SOURCES = {
+    "google": ["https://maps.google.com", "https://www.google.com"],
+    "openstreetmap": ["https://www.openstreetmap.org"],
+}
+
+
+def frame_sources(app) -> dict:
+    """What the configured provider's embed loads."""
+    from splent_framework.settings.settings_schema import get_config
+
+    provider = get_config("map").get("provider") or "google"
+    return {"frame-src": FRAME_SOURCES.get(provider, [])}
 
 
 def init_feature(app):
@@ -62,6 +79,7 @@ def init_feature(app):
         ],
         icon="map-pin",
     )
+    csp.ask("map", frame_sources)
 
 
 def inject_context_vars(app):
