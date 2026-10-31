@@ -11,6 +11,7 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
+    "splent_framework>=1.30.0",
 ]
 
 [tool.setuptools]
@@ -61,3 +62,11 @@ MAP_LNG = ""
 MAP_ZOOM = "16"
 # The address line under the map. Empty shows none.
 MAP_ADDRESS = ""
+
+[tool.splent.config_schema]
+MAP_PROVIDER = { type = "enum", choices = ["google", "openstreetmap"], bind = "runtime", help = "Which embed the map renders. Google needs only the place; OpenStreetMap needs latitude and longitude." }
+MAP_QUERY = { type = "str", bind = "runtime", help = "The place as the Google search understands it, such as an organisation name and city." }
+MAP_LAT = { type = "str", pattern = "-?[0-9]{1,2}(\\.[0-9]+)?", bind = "runtime", help = "Latitude in decimal degrees, for the OpenStreetMap embed." }
+MAP_LNG = { type = "str", pattern = "-?[0-9]{1,3}(\\.[0-9]+)?", bind = "runtime", help = "Longitude in decimal degrees, for the OpenStreetMap embed." }
+MAP_ZOOM = { type = "int", min = 0, max = 21, bind = "runtime", help = "Map zoom level. 16 shows a neighbourhood." }
+MAP_ADDRESS = { type = "str", bind = "runtime", help = "The address line shown under the map. Empty shows none." }
