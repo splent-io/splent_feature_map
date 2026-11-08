@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_map"
-version = "0.2.1"
+version = "0.3.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -42,6 +42,7 @@ docker     = []
 
 [tool.splent.contract.requires]
 features = []
+features_optional = ["contact"]
 env_vars = ["MAP_ADDRESS", "MAP_LAT", "MAP_LNG", "MAP_PROVIDER", "MAP_QUERY", "MAP_ZOOM"]
 signals  = []
 
